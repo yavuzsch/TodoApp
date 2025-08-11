@@ -1,47 +1,52 @@
 ﻿@model IEnumerable<TodoApp.WebMvc.Models.TodoViewModel>
-
 @{
 ViewData["Title"] = "Todo List";
 }
-
-<h2>@ViewData["Title"]</h2>
-
-<a asp-action="Create" class="btn btn-primary mb-3">Add New Todo</a>
-
-<table class="table table-striped">
-    <thead>
-        <tr>
-            <th>Title</th>
-            <th>Description</th>
-            <th>Completion</th>
-            <th>Actions</th>
-        </tr>
-    </thead>
-    <tbody>
-        @foreach (var todo in Model)
+<div>
+    <h2>@ViewData["Title"]</h2>
+    <a asp-action="Create" class="btn btn-primary mb-3">Add New Todo</a>
+    @if (!Model.Any())
     {
-        <tr>
-            <td>@todo.Title</td>
-            <td>@todo.Description</td>
-            <td>
-                <form asp-action="SetCompletion" method="post" class="d-inline">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="id" value="@todo.Id" />
-                    <input type="hidden" name="isCompleted" value="@(todo.IsCompleted ? "false" : "true")" />
-                    <button type="submit" class="btn btn-sm @(todo.IsCompleted ? "btn-success" : "btn-secondary")">
-                        @(todo.IsCompleted ? "Completed" : "Not Completed")
-                    </button>
-                </form>
-            </td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@todo.Id" class="btn btn-sm btn-warning">Edit</a>
-                <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Are you sure?');">
-                    @Html.AntiForgeryToken()
-                    <input type="hidden" name="id" value="@todo.Id" />
-                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
-                </form>
-            </td>
-        </tr>
+        <p>No todos yet. Start by adding a new todo.</p>
     }
-    </tbody>
-</table>
+    else
+    {
+        <table class="table table-striped">
+            <thead>
+                <tr>
+                    <th scope="col">Title</th>
+                    <th scope="col">Description</th>
+                    <th scope="col">Completion</th>
+                    <th scope="col">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var todo in Model)
+                    {
+                    <tr>
+                        <td>@todo.Title</td>
+                        <td>@todo.Description</td>
+                        <td>
+                            <form asp-action="SetCompletion" method="post" class="d-inline">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@todo.Id"/>
+                                <input type="hidden" name="isCompleted" value="@(todo.IsCompleted ? "false" : "true")" />
+                                <button type="submit" class="btn btn-sm @(todo.IsCompleted ? "btn-success" : "btn-secondary")">
+                                    @(todo.IsCompleted ? "Completed" : "Not Completed")
+                                </button>
+                            </form>
+                        </td>
+                        <td>
+                            <a asp-action="Edit" asp-route-id="@todo.Id" class="btn btn-sm btn-warning">Edit</a>
+                            <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Are you sure?');">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@todo.Id"/>
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </td>
+                    </tr>
+                    }
+            </tbody>
+        </table>
+    }
+</div>

@@ -1,27 +1,21 @@
 @model TodoViewModel
-
 @{
     ViewData["Title"] = "Edit Todo";
 }
-
-<h2 class="mb-4">Edit Todo</h2>
-
-<form asp-action="EditDetails" asp-controller="Home" method="post" class="needs-validation" novalidate>
-    <input type="hidden" asp-for="Id" />
-    <div class="mb-3">
-        <label asp-for="Title" class="form-label"></label>
-        <input asp-for="Title" class="form-control" />
-        <div class="text-danger" asp-validation-for="Title"></div>
-    </div>
-    <div class="mb-3">
-        <label asp-for="Description" class="form-label"></label>
-        <textarea asp-for="Description" class="form-control" rows="4"></textarea>
-        <div class="text-danger" asp-validation-for="Description"></div>
-    </div>
-    <button type="submit" class="btn btn-primary me-2">Save</button>
-    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
-</form>
-
-@section Scripts {
-    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
-}
+<div class="edit-form">
+    <h2 class="text-center mb-4">@ViewData["Title"]</h2>
+    <form asp-action="EditDetails" asp-route-id="@Model.Id" method="post" class="mx-auto" style="max-width: 500px;">
+        @Html.AntiForgeryToken()
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control"/>
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <textarea asp-for="Description" class="form-control" rows="4"></textarea>
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+        <button type="submit" class="btn btn-primary w-100">Save</button>
+    </form>
+</div>
