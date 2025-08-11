@@ -17,6 +17,8 @@ ViewData["Title"] = "Todo List";
                     <th scope="col">Title</th>
                     <th scope="col">Description</th>
                     <th scope="col">Completion</th>
+                    <th scope="col">Created</th>
+                    <th scope="col">Updated</th>
                     <th scope="col">Actions</th>
                 </tr>
             </thead>
@@ -30,12 +32,14 @@ ViewData["Title"] = "Todo List";
                             <form asp-action="SetCompletion" method="post" class="d-inline">
                                 @Html.AntiForgeryToken()
                                 <input type="hidden" name="id" value="@todo.Id"/>
-                                <input type="hidden" name="isCompleted" value="@(todo.IsCompleted ? "false" : "true")" />
+                                <input type="hidden" name="isCompleted" value="@(todo.IsCompleted ? "false" : "true")"/>
                                 <button type="submit" class="btn btn-sm @(todo.IsCompleted ? "btn-success" : "btn-secondary")">
                                     @(todo.IsCompleted ? "Completed" : "Not Completed")
                                 </button>
                             </form>
                         </td>
+                        <td>@todo.CreatedAt</td>
+                        <td>@todo.UpdatedAt</td>
                         <td>
                             <a asp-action="Edit" asp-route-id="@todo.Id" class="btn btn-sm btn-warning">Edit</a>
                             <form asp-action="Delete" method="post" class="d-inline" onsubmit="return confirm('Are you sure?');">
