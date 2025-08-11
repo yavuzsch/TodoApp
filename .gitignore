@@ -1,0 +1,8 @@
+# .vs folder and build folders
+.vs/
+bin/
+obj/
+
+# personal settings
+*.user
+*.suo
