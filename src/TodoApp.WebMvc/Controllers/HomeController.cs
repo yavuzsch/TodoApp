@@ -8,9 +8,9 @@ namespace TodoApp.WebMvc.Controllers
 {
     public class HomeController : Controller
     {
-        private readonly TodoApiClient _todoApi;
+        private readonly ITodoApiClient _todoApi;
 
-        public HomeController(TodoApiClient todoApi)
+        public HomeController(ITodoApiClient todoApi)
         {
             _todoApi = todoApi;
         }

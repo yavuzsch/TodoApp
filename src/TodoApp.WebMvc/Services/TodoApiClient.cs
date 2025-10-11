@@ -8,7 +8,7 @@ using TodoApp.WebMvc.Models;
 
 namespace TodoApp.WebMvc.Services
 {
-    public class TodoApiClient
+    public class TodoApiClient : ITodoApiClient
     {
         private readonly HttpClient _http;
 

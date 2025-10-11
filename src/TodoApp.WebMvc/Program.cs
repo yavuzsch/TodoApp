@@ -4,7 +4,7 @@ var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
 
-builder.Services.AddHttpClient<TodoApiClient>(client =>
+builder.Services.AddHttpClient<ITodoApiClient, TodoApiClient>(client =>
 {
     client.BaseAddress = new Uri("http://localhost:5138/");
 });
